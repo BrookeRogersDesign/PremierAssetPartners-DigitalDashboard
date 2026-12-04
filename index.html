@@ -218,7 +218,8 @@ const MONTHS = [
   { id:'jul26', label:'July 2026' },
   { id:'aug26', label:'August 2026' },
   { id:'sep26', label:'September 2026' },
-  { id:'oct26', label:'October 2026' }
+  { id:'oct26', label:'October 2026' },
+  { id:'nov26', label:'November 2026' }
 ];
 
 const DATA = {
@@ -450,10 +451,48 @@ const DATA = {
       { icon:'🔌', title:'LinkedIn analytics are back', text:'After September\'s tracking gap, LinkedIn reporting is reconnected: 5 posts, 26 reach, 6 interactions and a 3.2% engagement rate, with 2 new followers. A small but qualified audience — post 1–2 sharper credibility pieces a week.', type:'positive', tag:'Restored' },
       { icon:'📈', title:'Engagement up across the board', text:'Instagram engagement rate rose to 6.6% (from 4.7% in September) and Facebook picked up engagement again after a zero in September, including a share on the Oct 16 Reel. Instagram added 28 followers, bringing the total to 753.', type:'positive', tag:'Momentum' }
     ]
+  },
+  nov26: {
+    instagram: { followers:758, views:'1,615', viewsNum:1615, posts:5, engagement:53, engagementRate:'3.22%', engNum:3.22, growth:5 },
+    facebook:  { followers:2, views:'167', viewsNum:167, posts:5, engagement:2, engagementRate:'1.20%', engNum:1.20, growth:1 },
+    linkedin:  { followers:18, views:'91', viewsNum:91, posts:5, engagement:12, engagementRate:'13.20%', engNum:13.20, growth:1 },
+    aggregate: { totalEngagement:67, avgEngagementRate:'5.87%', avgEngNum:5.87, totalViews:1873, totalFollowers:778, growth:7, totalPosts:15 },
+    insights: { worked:'On Instagram, the Nov 11 Veterans Day carousel about the CEO\'s military background massively outperformed everything else: 1,466 reach, 3,279 views and a 37% engagement rate. A compelling personal story, a timely cultural moment and the carousel format (which Instagram rewards with longer dwell time) all worked together. On LinkedIn, the Veterans Day post about the CEO\'s F-18 background drove the highest engagement rate (16%) on modest reach (24), proving founder-story content beats generic brand messaging with this small but attentive audience. On Facebook, the only post with any traction was the Nov 13 Reel (166 reach, 175 views, 1 like), confirming video is the one format still getting delivery on this page.', didntWork:'On Instagram, standard single-image educational posts (401(k) myths, servicer philosophy) and the Nov 13 Reel all landed in the 1–5% engagement range: generic financial education without a personal or emotional hook isn\'t resonating. On LinkedIn, the educational posts about 401(k)s and transparency pulled reach but converted at much lower rates (1–5%). On Facebook, four of five static image/link posts got zero reach, zero views and zero engagement; the algorithm essentially didn\'t serve them to anyone.', improvements:'On Instagram, replicate the carousel + personal-story formula regularly, not just on holidays. Keep testing Reels: this month\'s Reel underperformed the carousel, which points to the content/hook rather than the format. On LinkedIn, double down on founder-led storytelling and specific, concrete claims (the "transparency checklist" post hit 9% engagement) over broad market commentary, and post consistently enough to grow the follower base so reach numbers become meaningful. On Facebook, pause static image posts until page reach recovers, lean entirely into Reels, and check whether the Page has a reach-throttling issue (very low follower base, inconsistent posting history, or a Meta business verification flag).', audienceInsight:'Instagram\'s audience is 97.7% US-based, skews male (55.8%) and spans a broad age range: the largest segments are 25–34 (22.4%) and 45–64 combined (around 36%). This isn\'t a young, trend-chasing audience; it\'s a financially established, credibility-driven one that responds to authority and trust signals (like a veteran CEO) far more than to trends or entertainment. No LinkedIn demographics were available this period, but behaviorally it\'s a small, high-intent B2B audience that responds to authority and personal credibility. On Facebook, the priority is page growth and reach recovery, not content optimization.' },
+    audience: { gender:'55.8% Male', location:'New York, NY / Los Angeles, CA / Philadelphia, PA', age:'25–34, 35–44, 55–64, 45–54', profession:'Investors / Finance Professionals' },
+    ads: { spend:'—', impressions:'—', clicks:'—', ctr:'—', conversions:'—', cpc:'—', roas:'—', campaigns:[] },
+    topPosts: [
+      { rank:1, platform:'Instagram', type:'Carousel', url:'https://www.instagram.com/p/DfnCnd-F4Gy/', caption:'Best post of the month (Nov 11 Veterans Day carousel) — the CEO\'s military background. Reach: 1,466, Impressions: 3,279, Likes: 26, Comments: 4, Shares: 7, Eng Rate: 37%.' },
+      { rank:2, platform:'Instagram', type:'Post', url:'https://www.instagram.com/p/DfahlEWl1Io/', caption:'Second top post. Reach: 43, Impressions: 71, Likes: 5, Comments: 0, Shares: 0, Eng Rate: 5%.' },
+      { rank:3, platform:'Instagram', type:'Reel', url:'https://www.instagram.com/reel/DfsjKrxzo6o/', caption:'Third top post (Nov 13 Reel). With only 5 Instagram posts this month, it also appears in the bottom three. Reach: 26, Impressions: 35, Likes: 5, Comments: 0, Shares: 0, Eng Rate: 5%.' },
+      { rank:1, platform:'LinkedIn', type:'Post', url:'https://www.linkedin.com/feed/update/urn:li:share:7524576747682533376', caption:'Top LinkedIn post by reach. Reach: 25, Impressions: n/a, Likes: 3, Comments: 0, Shares: 0, Eng Rate: 5%.' },
+      { rank:2, platform:'LinkedIn', type:'Post', url:'https://www.linkedin.com/feed/update/urn:li:ugcPost:7526338214878445568', caption:'Veterans Day post about the CEO\'s F-18 background — the highest engagement rate on LinkedIn. Reach: 24, Impressions: n/a, Likes: 3, Comments: 0, Shares: 0, Eng Rate: 16%.' },
+      { rank:3, platform:'LinkedIn', type:'Post', url:'https://www.linkedin.com/feed/update/urn:li:ugcPost:7527113597680824320', caption:'Third top LinkedIn post. With only 5 LinkedIn posts this month, it also appears in the bottom three. Reach: 25, Impressions: 26, Likes: 3, Comments: 0, Shares: 0, Eng Rate: 9%.' },
+      { rank:1, platform:'Facebook', type:'Reel', url:'https://www.facebook.com/reel/3357882431267905/', caption:'Top Facebook post (Nov 13 Reel) — the only post with real delivery this month. Reach: 166, Impressions: 175, Likes: 1, Comments: 0, Shares: 0, Eng Rate: 1%.' },
+      { rank:2, platform:'Facebook', type:'Post', url:'https://www.facebook.com/122124604251076891/posts/122163369135076891', caption:'Static post. Reach: 1, Impressions: 1, Likes: 1, Comments: 0, Shares: 0, Eng Rate: 1%.' },
+      { rank:3, platform:'Facebook', type:'Post', url:'https://www.facebook.com/122124604251076891/posts/122162289207076891', caption:'Static post — zero reach. Reach: 0, Impressions: 0, Likes: 0, Comments: 0, Shares: 0, Eng Rate: 0%.' }
+    ],
+    bottomPosts: [
+      { rank:1, platform:'Instagram', type:'Post', url:'https://www.instagram.com/p/Dfk7mw_l6wS/', caption:'Lowest-performing IG post — generic education without a personal hook. Reach: 42, Impressions: 77, Likes: 1, Comments: 0, Shares: 0, Eng Rate: 1%.' },
+      { rank:2, platform:'Instagram', type:'Post', url:'https://www.instagram.com/p/DfS6DkXDC_W/', caption:'Lower-performing post. Reach: 38, Impressions: 60, Likes: 4, Comments: 0, Shares: 0, Eng Rate: 4%.' },
+      { rank:3, platform:'Instagram', type:'Reel', url:'https://www.instagram.com/reel/DfsjKrxzo6o/', caption:'Nov 13 Reel — underperformed the carousel, likely a hook issue rather than a format issue. Reach: 26, Impressions: 35, Likes: 5, Comments: 0, Shares: 0, Eng Rate: 5%.' },
+      { rank:1, platform:'LinkedIn', type:'Post', url:'https://www.linkedin.com/feed/update/urn:li:share:7523504674130284545', caption:'Lowest-performing LinkedIn post. Reach: 6, Impressions: 0, Likes: 1, Comments: 0, Shares: 0, Eng Rate: 1%.' },
+      { rank:2, platform:'LinkedIn', type:'Post', url:'https://www.linkedin.com/feed/update/urn:li:share:7526041366917824512', caption:'Lower-performing LinkedIn post. Reach: 11, Impressions: 0, Likes: 2, Comments: 0, Shares: 0, Eng Rate: 2%.' },
+      { rank:3, platform:'LinkedIn', type:'Post', url:'https://www.linkedin.com/feed/update/urn:li:ugcPost:7527113597680824320', caption:'Also in the top three — only 5 LinkedIn posts this month. Reach: 25, Impressions: 26, Likes: 3, Comments: 0, Shares: 0, Eng Rate: 9%.' },
+      { rank:1, platform:'Facebook', type:'Post', url:'https://www.facebook.com/122124604251076891/posts/122162764869076891', caption:'Static post — no measurable impact. Reach: 0, Impressions: 0, Likes: 0, Comments: 0, Shares: 0, Eng Rate: 0%.' },
+      { rank:2, platform:'Facebook', type:'Post', url:'https://www.facebook.com/122124604251076891/posts/122163274779076891', caption:'Static post — not served by the algorithm. Reach: 0, Impressions: 0, Likes: 0, Comments: 0, Shares: 0, Eng Rate: 0%.' },
+      { rank:3, platform:'Facebook', type:'Post', url:'https://www.facebook.com/122124604251076891/posts/122162289207076891', caption:'Static post — zero reach for the fourth month running. Reach: 0, Impressions: 0, Likes: 0, Comments: 0, Shares: 0, Eng Rate: 0%.' }
+    ],
+    feedback: [
+      { icon:'🎖️', title:'Founder story wins everywhere', text:'The Veterans Day content about the CEO\'s military background was the best post on both Instagram (1,466 reach, 37% engagement) and LinkedIn (16% engagement). Personal, credibility-driven stories beat generic education. Make this a regular format, not a holiday one-off.', type:'positive', tag:'Keep doing' },
+      { icon:'🎠', title:'Carousels are worth repeating', text:'The carousel format plus a personal story drove more reach than every other Instagram post combined. Pair the next carousel with another founder or trust-building story.', type:'action', tag:'Next step' },
+      { icon:'🪝', title:'Education needs a hook', text:'Single-image educational posts (401(k) myths, servicer philosophy) landed at 1–5% engagement on both Instagram and LinkedIn. Frame the education around a person, a claim or a checklist — the "transparency checklist" post hit 9% on LinkedIn.', type:'caution', tag:'Adjust' },
+      { icon:'🚫', title:'Facebook: Reels only, and check the Page', text:'4 of 5 static posts got zero reach — the fourth month running. Only the Nov 13 Reel got delivery (166 reach). Pause static posts, go all-in on Reels, and check the Page for reach throttling or a Meta business verification flag.', type:'caution', tag:'Critical shift' },
+      { icon:'💼', title:'LinkedIn engagement climbed', text:'LinkedIn engagement rate rose to 13.2% (from 3.2% in October) with 12 interactions on 91 reach. Small audience, high intent — keep posting founder-led, concrete content consistently to grow it.', type:'positive', tag:'Momentum' }
+    ]
   }
 };
 
-let currentMonth = 'oct26';
+let currentMonth = 'nov26';
 let currentTab = 'overview';
 
 document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
