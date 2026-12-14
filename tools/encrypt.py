@@ -26,9 +26,15 @@ if not password:
     if not pw_file.exists():
         sys.exit("No password: set PAP_PASSWORD or create .password")
     password = pw_file.read_text().strip()
+password = password.lower()  # the gate lowercases what people type, so any capitalisation works
 
 plain = SRC.read_bytes()
-salt, iv = os.urandom(16), os.urandom(16)
+# Salt is fixed (public is fine) so the same password always gives the same key;
+# that keeps "Keep me signed in" working across monthly updates.
+SALT_FILE = ROOT / "tools" / "salt.b64"
+if not SALT_FILE.exists():
+    SALT_FILE.write_text(base64.b64encode(os.urandom(16)).decode())
+salt, iv = base64.b64decode(SALT_FILE.read_text().strip()), os.urandom(16)
 keys = hashlib.pbkdf2_hmac("sha256", password.encode(), salt, ITER, 64)
 enc_key, mac_key = keys[:32], keys[32:]
 cipher = subprocess.run(
@@ -121,7 +127,7 @@ document.getElementById('gate').addEventListener('submit', async e => {{
   const go = document.getElementById('go'), err = document.getElementById('err');
   go.disabled = true; go.textContent = 'Checking…'; err.textContent = '';
   try {{
-    const bits = await deriveBits(document.getElementById('pw').value);
+    const bits = await deriveBits(document.getElementById('pw').value.trim().toLowerCase());
     const html = await unlock(bits);
     if (!html) throw 0;
     if (document.getElementById('remember').checked) localStorage.setItem(KEY_STORE, to64(bits));
